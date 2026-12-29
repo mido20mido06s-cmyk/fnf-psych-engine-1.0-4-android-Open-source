@@ -14,7 +14,8 @@ class GlobalScript
 		FlxG.signals.postStateSwitch.add(load);
 		FlxG.signals.postUpdate.add(function() {
 			for (script in scripts)
-				script.call('onUpdate', [FlxG.elapsed]);
+				if (script.exists('onUpdate'))
+					script.call('onUpdate', [FlxG.elapsed]);
 		});
 	}
 
@@ -31,7 +32,8 @@ class GlobalScript
 
 			try {
 				var script = new HScript(null, folder + file);
-				script.call('onCreate');
+				if (script.exists('onCreate'))
+					script.call('onCreate');
 				scripts.push(script);
 			}
 			catch (e:Dynamic) {
