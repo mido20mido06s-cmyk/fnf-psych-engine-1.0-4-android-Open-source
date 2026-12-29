@@ -28,7 +28,8 @@ class Mods
 		'weeks',
 		'fonts',
 		'scripts',
-		'achievements'
+		'achievements',
+		'outscripts'
 	];
 
 	private static var globalMods:Array<String> = [];
